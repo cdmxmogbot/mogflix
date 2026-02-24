@@ -58,6 +58,8 @@ async function searchTmdb(query: string): Promise<TmdbMovie | undefined> {
 
 function posterUrl(path: string | null): string {
   if (!path) return 'https://placehold.co/500x750/18181b/71717a?text=No+Poster';
+  // Full URLs (Amazon/other CDN) pass through directly; TMDB paths get base URL prepended
+  if (path.startsWith('http')) return path;
   return `https://image.tmdb.org/t/p/w500${path}`;
 }
 
@@ -184,6 +186,10 @@ const CREW = ['Tyler', 'Ian', 'James'] as const;
 export const Route = createFileRoute('/')({
   loader: () => getMovies(),
   component: Home,
+  headers: () => ({
+    // Serve stale immediately, revalidate in background — 5 min fresh, 1 hour stale
+    'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+  }),
 });
 
 function Home(): React.ReactElement {
