@@ -1,0 +1,18 @@
+name = "mogflix"
+compatibility_date = "2026-02-22"
+compatibility_flags = ["nodejs_compat"]
+main = "@tanstack/react-start/server-entry"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mogstack"
+database_id = "2c2f16e7-f278-4899-bd5d-1c0b36d4d570"
+migrations_dir = "app/db/migrations"
+
+[[d1_databases]]
+binding = "ERRORS"
+database_name = "mogerrors"
+database_id = "9400c955-ca6f-47a5-9ba5-346d07415453"
